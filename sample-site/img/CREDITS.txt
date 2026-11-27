@@ -1,0 +1,6 @@
+Stock photos from Unsplash (Unsplash License: free to use, no attribution required). Downloaded Nov 27, 2026.
+hero.jpg     https://unsplash.com/photos/fried-chicken-on-black-plate-R-7_ErUOLxw
+wings10.jpg  https://unsplash.com/photos/buffalo-chicken-wings-appetizer-gE28aTnlqJA
+wings6.jpg   https://unsplash.com/photos/crispy-fried-chicken-wings-with-dipping-sauce-Qx7XfoUnsU0
+catfish.jpg  photo-1611599538235-128e54f1250f ("fried food on red and white checkered plate")
+Sample site only. Real clients use their own photos.
