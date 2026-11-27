@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- SAMPLE: keep noindex until the client approves the site. Do NOT block with robots.txt (Google would never see this tag). -->
+<meta name="robots" content="noindex, nofollow">
+<title>Sample Island Kitchen | Jamaican Food in Macon, GA</title>
+<meta name="description" content="Jerk chicken, oxtail and curry goat in Macon, GA. Order pickup online or call ahead.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  /* ===== SWAP PER CLIENT: brand colors ===== */
+  :root{
+    --bg:#0e1510;          /* page background */
+    --panel:#17221a;       /* cards */
+    --line:#2b3a2e;
+    --text:#f4f1e6;
+    --muted:#b8c3b0;
+    --order:#ffc21a;       /* the ONE loud color. Only used for ordering. */
+    --order-ink:#1a1400;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font:16px/1.5 Inter,system-ui,sans-serif;padding-bottom:84px}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+  h1,h2,.display{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.5px;text-transform:uppercase;line-height:1}
+
+  /* demo ribbon: remove for a real client */
+  .demo{background:var(--panel);color:var(--muted);font-size:13px;text-align:center;padding:6px 16px}
+
+  header{position:sticky;top:0;z-index:20;background:rgba(21,17,14,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+  .logo{font-family:Anton,Impact,sans-serif;font-size:clamp(18px,5.2vw,24px);text-transform:uppercase;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .head-actions{display:flex;gap:8px;flex:none}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:800;text-decoration:none;border-radius:10px;padding:12px 18px;font-size:16px;white-space:nowrap}
+  .btn-order{background:var(--order);color:var(--order-ink)}
+  .btn-order:hover{filter:brightness(1.08)}
+  .btn-ghost{border:2px solid var(--text);color:var(--text)}
+  .btn-sm{padding:8px 14px;font-size:14px}
+  .hide-sm{display:none}
+
+  /* ===== HERO. SWAP: img/hero.jpg = signature dish, from above or at 45 degrees ===== */
+  .hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;
+    background:linear-gradient(180deg,rgba(21,17,14,.35) 0%,rgba(21,17,14,.78) 40%,var(--bg) 95%),
+               url(img/hero.jpg) center/cover,
+               radial-gradient(circle at 70% 30%,#1f5a2c 0%,var(--panel) 45%,var(--bg) 80%)}
+  .hero .wrap{padding-bottom:40px;width:100%}
+  .kicker{font-size:14px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+  .hero h1{font-size:clamp(52px,13vw,112px)}
+  .hero h1 span{color:var(--order)}
+  .hero p{max-width:520px;margin:16px 0 24px;font-size:18px;color:var(--text)}
+  .hero-actions{display:grid;gap:10px;max-width:420px}
+  .hero-actions .btn{padding:16px;font-size:18px}
+  .trust{margin-top:18px;font-size:14px;color:var(--muted)}
+  .trust b{color:var(--text)}
+
+  section{padding:56px 0}
+  h2{font-size:clamp(36px,8vw,56px);margin-bottom:8px}
+  .sub{color:var(--muted);margin-bottom:24px}
+
+  /* flavors */
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:10px 16px;font-weight:600}
+  .chip small{color:var(--muted);font-weight:400;margin-left:6px}
+
+  /* deal badge */
+  .deal{display:flex;align-items:center;gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .deal .badge{flex:none;width:96px;height:96px;border-radius:50%;border:3px dashed var(--text);display:grid;place-items:center;text-align:center;font-family:Anton,Impact,sans-serif;font-size:26px;line-height:1;transform:rotate(-8deg)}
+  .deal .badge small{display:block;font-size:13px;font-family:Inter,sans-serif;font-weight:800}
+  .deal h3{font-size:20px;margin-bottom:4px}
+  .deal p{color:var(--muted)}
+
+  /* featured cards. SWAP: img/*.jpg */
+  .cards{display:grid;grid-auto-flow:column;grid-auto-columns:78%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+  .card{scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+  .card .pic{aspect-ratio:4/3;background:radial-gradient(circle at 40% 40%,#7a3412,#2a1609 70%)}
+  .card .body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .card h3{font-size:20px}
+  .card p{color:var(--muted);font-size:14px;flex:1}
+  .card .row{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+  .price{font-weight:800;font-size:18px}
+  .add{width:44px;height:44px;border-radius:50%;background:var(--order);color:var(--order-ink);display:grid;place-items:center;font-size:26px;font-weight:800;text-decoration:none}
+
+  /* full menu in HTML, never a PDF */
+  .menu{display:grid;gap:28px}
+  .menu h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:26px;border-bottom:2px solid var(--line);padding-bottom:6px;margin-bottom:6px}
+  .item{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px dashed var(--line)}
+  .item span{color:var(--muted);font-size:14px;display:block}
+  .item b{white-space:nowrap}
+
+  /* visit */
+  .visit{display:grid;gap:20px}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .box h3{font-size:18px;margin-bottom:10px}
+  .hours{width:100%;border-collapse:collapse}
+  .hours td{padding:6px 0;border-bottom:1px dashed var(--line)}
+  .hours td:last-child{text-align:right}
+  .box .btn{margin-top:14px}
+
+  footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:14px}
+
+  /* fixed bottom order bar (phones) */
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr auto;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(21,17,14,.96);border-top:1px solid var(--line)}
+  .bar .btn{padding:14px}
+
+  @media (min-width:760px){
+    body{padding-bottom:0}
+    .bar{display:none}
+    .hide-sm{display:inline-flex}
+    .hero-actions{grid-template-columns:1fr 1fr}
+    .cards{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);overflow:visible}
+    .menu{grid-template-columns:1fr 1fr;column-gap:48px}
+    .visit{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo">Sample site. Your photos, menu, hours and Google rating go here.</div>
+
+<!-- ===== SWAP PER CLIENT: name, phone (tel: link), order URL ===== -->
+<header>
+  <div class="wrap">
+    <a class="logo" href="#">Sample Island Kitchen</a>
+    <div class="head-actions">
+      <a class="btn btn-ghost btn-sm hide-sm" href="tel:+14785550123">Call</a>
+      <a class="btn btn-order btn-sm" href="https://joe-bowen.square.site/s/shop">Order pickup</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="kicker">Macon, GA · Jamaican &amp; Caribbean</div>
+      <h1>Jerk. Oxtail.<br><span>Island hot.</span></h1>
+      <p>Jerk chicken off the grill, slow-cooked oxtail and sweet plantains. Order ahead and pick it up hot.</p>
+      <div class="hero-actions">
+        <a class="btn btn-order" href="https://joe-bowen.square.site/s/shop">Order pickup online</a>
+        <a class="btn btn-ghost" href="tel:+14785550123">Call (478) 555-0123</a>
+      </div>
+      <!-- SWAP: real numbers from the owner's Google listing only -->
+      <div class="trust"><b>4.7 ★</b> · 300+ Google reviews · Pickup ready when you arrive</div>
+    </div>
+  </section>
+
+  <section id="flavors">
+    <div class="wrap">
+      <h2>Make it a plate</h2>
+      <p class="sub">Every plate comes with two sides.</p>
+      <div class="chips">
+        <span class="chip">Rice &amp; Peas</span>
+        <span class="chip">White Rice</span>
+        <span class="chip">Cabbage</span>
+        <span class="chip">Fried Plantains</span>
+        <span class="chip">Mac &amp; Cheese</span>
+        <span class="chip">Festival</span>
+        <span class="chip">Coco Bread</span>
+        <span class="chip">Steamed Veg</span>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="deal">
+        <div class="badge">$2<small>OFF</small></div>
+        <div>
+          <h3>Oxtail Friday</h3>
+          <p>$2 off every large oxtail plate on Fridays, while it lasts.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="featured" style="padding-top:0">
+    <div class="wrap">
+      <h2>Fan favorites</h2>
+      <p class="sub">Tap + to start your pickup order.</p>
+      <div class="cards">
+        <article class="card">
+          <div class="pic" style="background-image:url(img/card1.jpg),radial-gradient(circle at 40% 40%,#1f5a2c,var(--panel) 70%);background-size:cover"></div>
+          <div class="body">
+            <h3>Jerk Chicken Plate</h3>
+            <p>Quarter jerk chicken, rice &amp; peas and mac &amp; cheese.</p>
+            <div class="row"><span class="price">$13.99</span><a class="add" href="https://joe-bowen.square.site/s/shop" aria-label="Order Jerk Chicken Plate">+</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="pic" style="background-image:url(img/card2.jpg),radial-gradient(circle at 40% 40%,#1f5a2c,var(--panel) 70%);background-size:cover"></div>
+          <div class="body">
+            <h3>Curry Goat Plate</h3>
+            <p>Slow-cooked bone-in goat, rice and cabbage.</p>
+            <div class="row"><span class="price">$16.99</span><a class="add" href="https://joe-bowen.square.site/s/shop" aria-label="Order Curry Goat Plate">+</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="pic" style="background-image:url(img/card3.jpg),radial-gradient(circle at 40% 40%,#1f5a2c,var(--panel) 70%);background-size:cover"></div>
+          <div class="body">
+            <h3>Fried Plantains</h3>
+            <p>Ripe, sweet and caramelized at the edges.</p>
+            <div class="row"><span class="price">$4.49</span><a class="add" href="https://joe-bowen.square.site/s/shop" aria-label="Order Fried Plantains">+</a></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" style="padding-top:0">
+    <div class="wrap">
+      <h2>Full menu</h2>
+      <p class="sub">Prices before tax.</p>
+      <div class="menu">
+        <div>
+          <h3>Plates</h3>
+          <div class="item"><div>Jerk Chicken Plate<span>Two sides</span></div><b>$13.99</b></div>
+          <div class="item"><div>Oxtail Plate<span>Two sides</span></div><b>$18.99</b></div>
+          <div class="item"><div>Curry Goat Plate<span>Two sides</span></div><b>$16.99</b></div>
+          <div class="item"><div>Brown Stew Chicken<span>Two sides</span></div><b>$13.99</b></div>
+          <div class="item"><div>Escovitch Fish<span>Whole snapper, pickled peppers</span></div><b>$17.99</b></div>
+        </div>
+        <div>
+          <h3>Patties</h3>
+          <div class="item"><div>Beef Patty</div><b>$2.99</b></div>
+          <div class="item"><div>Chicken Patty</div><b>$2.99</b></div>
+          <div class="item"><div>Patty in Coco Bread</div><b>$4.49</b></div>
+        </div>
+        <div>
+          <h3>Sides</h3>
+          <div class="item"><div>Rice &amp; Peas</div><b>$3.99</b></div>
+          <div class="item"><div>Fried Plantains</div><b>$4.49</b></div>
+          <div class="item"><div>Festival<span>3 pieces</span></div><b>$3.49</b></div>
+        </div>
+        <div>
+          <h3>Drinks</h3>
+          <div class="item"><div>Ginger Beer</div><b>$2.99</b></div>
+          <div class="item"><div>Sorrel</div><b>$3.49</b></div>
+          <div class="item"><div>Canned Soda</div><b>$1.49</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit" style="padding-top:0">
+    <div class="wrap">
+      <h2>Visit us</h2>
+      <p class="sub">Pickup at the counter. Your order's ready when you get here.</p>
+      <div class="visit">
+        <div class="box">
+          <h3>Hours</h3>
+          <table class="hours">
+            <tr><td>Mon – Sat</td><td>11am – 9pm</td></tr>
+            <tr><td>Sun</td><td>Closed</td></tr>
+          </table>
+        </div>
+        <div class="box">
+          <h3>Find us</h3>
+          <p>123 Sample St<br>Macon, GA 31201</p>
+          <p style="margin-top:8px"><a href="tel:+14785550123">(478) 555-0123</a></p>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=123%20Sample%20St%2C%20Macon%2C%20GA%2031201">Get directions</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© Sample Island Kitchen · Macon, GA · Site by Joe Bowen</div>
+</footer>
+
+<nav class="bar" aria-label="Order">
+  <a class="btn btn-order" href="https://joe-bowen.square.site/s/shop">Order pickup</a>
+  <a class="btn btn-ghost" href="tel:+14785550123">Call</a>
+</nav>
+
+</body>
+</html>

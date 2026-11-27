@@ -1,0 +1,6 @@
+Stock photos from Unsplash (Unsplash License: free to use, no attribution required). Downloaded Nov 27, 2026.
+Sample site only. Real clients use their own photos.
+card1.jpg  images.unsplash.com/photo-1740125492753-28394dac8165
+hero.jpg  images.unsplash.com/photo-1662041648634-684d7d09ebbf
+card2.jpg  images.unsplash.com/photo-1586793783658-261cddf883ef
+card3.jpg  images.unsplash.com/photo-1667499989723-c4ab9549d63c

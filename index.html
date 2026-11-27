@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- SAMPLE: keep noindex until the client approves the site. Do NOT block with robots.txt (Google would never see this tag). -->
 <meta name="robots" content="noindex, nofollow">
-<title>Sample Wing House | Wings & Fish in Macon, GA</title>
+<title>Sample Wing House | Wings &amp; Fish in Macon, GA</title>
 <meta name="description" content="Wings and fried fish in Macon, GA. Order pickup online or call ahead.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,12 +29,12 @@
   h1,h2,.display{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.5px;text-transform:uppercase;line-height:1}
 
   /* demo ribbon: remove for a real client */
-  .demo{background:#2b2119;color:var(--muted);font-size:13px;text-align:center;padding:6px 16px}
+  .demo{background:var(--panel);color:var(--muted);font-size:13px;text-align:center;padding:6px 16px}
 
   header{position:sticky;top:0;z-index:20;background:rgba(21,17,14,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
   header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
-  .logo{font-family:Anton,Impact,sans-serif;font-size:24px;text-transform:uppercase;text-decoration:none}
-  .head-actions{display:flex;gap:8px}
+  .logo{font-family:Anton,Impact,sans-serif;font-size:clamp(18px,5.2vw,24px);text-transform:uppercase;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .head-actions{display:flex;gap:8px;flex:none}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:800;text-decoration:none;border-radius:10px;padding:12px 18px;font-size:16px;white-space:nowrap}
   .btn-order{background:var(--order);color:var(--order-ink)}
   .btn-order:hover{filter:brightness(1.08)}
@@ -46,7 +46,7 @@
   .hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;
     background:linear-gradient(180deg,rgba(21,17,14,.35) 0%,rgba(21,17,14,.78) 40%,var(--bg) 95%),
                url(img/hero.jpg) center/cover,
-               radial-gradient(circle at 70% 30%,#6b2a0d 0%,#2a1609 45%,var(--bg) 80%)}
+               radial-gradient(circle at 70% 30%,#6b2a0d 0%,var(--panel) 45%,var(--bg) 80%)}
   .hero .wrap{padding-bottom:40px;width:100%}
   .kicker{font-size:14px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
   .hero h1{font-size:clamp(52px,13vw,112px)}
@@ -182,7 +182,7 @@
       <p class="sub">Tap + to start your pickup order.</p>
       <div class="cards">
         <article class="card">
-          <div class="pic" style="background-image:url(img/wings10.jpg),radial-gradient(circle at 40% 40%,#7a3412,#2a1609 70%);background-size:cover"></div>
+          <div class="pic" style="background-image:url(img/card1.jpg),radial-gradient(circle at 40% 40%,#6b2a0d,var(--panel) 70%);background-size:cover"></div>
           <div class="body">
             <h3>10 Wings</h3>
             <p>Your flavor, fries and a ranch cup.</p>
@@ -190,7 +190,7 @@
           </div>
         </article>
         <article class="card">
-          <div class="pic" style="background-image:url(img/catfish.jpg),radial-gradient(circle at 40% 40%,#7a5a12,#2a1d09 70%);background-size:cover"></div>
+          <div class="pic" style="background-image:url(img/card2.jpg),radial-gradient(circle at 40% 40%,#6b2a0d,var(--panel) 70%);background-size:cover"></div>
           <div class="body">
             <h3>Catfish Basket</h3>
             <p>Cornmeal-fried catfish, fries, white bread and hot sauce.</p>
@@ -198,7 +198,7 @@
           </div>
         </article>
         <article class="card">
-          <div class="pic" style="background-image:url(img/wings6.jpg),radial-gradient(circle at 40% 40%,#7a2412,#2a0f09 70%);background-size:cover"></div>
+          <div class="pic" style="background-image:url(img/card3.jpg),radial-gradient(circle at 40% 40%,#6b2a0d,var(--panel) 70%);background-size:cover"></div>
           <div class="body">
             <h3>6 Wings</h3>
             <p>Your flavor, fries and a ranch cup.</p>
@@ -260,7 +260,7 @@
           <h3>Find us</h3>
           <p>123 Sample St<br>Macon, GA 31201</p>
           <p style="margin-top:8px"><a href="tel:+14785550123">(478) 555-0123</a></p>
-          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Macon%2C%20GA">Get directions</a>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=123%20Sample%20St%2C%20Macon%2C%20GA%2031201">Get directions</a>
         </div>
       </div>
     </div>
